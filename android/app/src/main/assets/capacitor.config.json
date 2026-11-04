@@ -1,0 +1,11 @@
+{
+	"appId": "app.signalline",
+	"appName": "Signal Line",
+	"webDir": "dist",
+	"android": {
+		"allowMixedContent": false
+	},
+	"plugins": {
+		"KeepAwake": {}
+	}
+}

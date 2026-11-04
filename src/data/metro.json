@@ -1,0 +1,11 @@
+{
+  "_note": "MOCK headway model for Dhaka Metro Line 6. Real service hours and headways vary; replace with official values.",
+  "lineId": "mrt6",
+  "firstTrain": "07:10",
+  "lastTrain": "21:40",
+  "headwayPeakMin": 8,
+  "headwayOffPeakMin": 12,
+  "peakWindows": [["07:30", "11:00"], ["16:00", "20:00"]],
+  "dwellSec": 30,
+  "runSecBetweenStations": [120, 100, 130, 75, 90, 75, 75, 95, 90, 80, 70, 100, 70, 70, 85]
+}

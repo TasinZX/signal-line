@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" data-theme="day">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Signal Line</title>
+    <meta name="description" content="Know where your train is, even with no internet. Bangladesh Railway and Dhaka Metro." />
+    <meta name="theme-color" content="#ECE8DF" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+    <script>
+      // pick day or night before the first paint (Bangladesh sunrise/sunset, roughly), so there's no flash
+      (function () {
+        var d = new Date(Date.now() + 6 * 3600000), m = d.getUTCHours() * 60 + d.getUTCMinutes()
+        var doy = Math.floor((d - Date.UTC(d.getUTCFullYear(), 0, 1)) / 864e5)
+        var swing = 33 * Math.cos(2 * Math.PI * (doy - 172) / 365)
+        var day = m > 360 - swing && m < 1080 + swing
+        document.documentElement.setAttribute('data-theme', day ? 'day' : 'night')
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Signal Line needs JavaScript.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
