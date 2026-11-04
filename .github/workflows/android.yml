@@ -1,0 +1,40 @@
+# Builds the installable Android app (APK) and the PWA on GitHub's free build machines.
+# Push this project to a GitHub repository, open the "Actions" tab and run "Build Signal Line".
+# When it finishes, download "signal-line-apk" (the .apk file) and "signal-line-pwa" from the run page.
+name: Build Signal Line
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: android-actions/setup-android@v3
+      - run: npm ci
+      - run: npm test
+      - name: Build the web app (PWA)
+        run: npm run build
+      - name: Copy it into the Android project
+        run: npx cap sync android
+      - name: Build the APK
+        working-directory: android
+        run: chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+      - run: cp android/app/build/outputs/apk/debug/app-debug.apk signal-line.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: signal-line-apk
+          path: signal-line.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: signal-line-pwa
+          path: dist
